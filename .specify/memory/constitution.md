@@ -1,50 +1,53 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT:
+- Version change: N/A → 1.0.0 (initial constitution for CLI To-Do Application)
+- Modified principles: N/A (new project)
+- Added sections: All principles and governance sections
+- Removed sections: N/A
+- Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ pending
+  - .specify/templates/spec-template.md: ⚠ pending
+  - .specify/templates/tasks-template.md: ⚠ pending
+  - .specify/templates/commands/*.toml: ⚠ pending
+- Follow-up TODOs:
+  - TODO(RATIFICATION_DATE): Set original adoption date
+-->
+
+# CLI To-Do Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Spec-Driven Development
+All functionality must originate from written specifications. No implementation decisions may be made outside the defined specs and plans. Specs must be versioned and stored in a /specs/history directory.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clean Code & Architecture
+Follow SOLID principles where applicable. Keep business logic separate from CLI interaction logic. Use clear naming, small functions, and readable control flow. Avoid premature optimization.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Deterministic CLI Behavior
+The CLI must behave consistently across platforms. All user input must be validated. Errors must be handled gracefully with meaningful messages.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### In-Memory Data Management
+Tasks are stored only in memory during runtime. No databases or file persistence are allowed.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Developer Experience
+The project must be easy to set up using UV. The codebase must be easy to understand for junior developers. README.md and QWEN.md are mandatory and must be accurate.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### User Experience
+The CLI must provide an interactive menu navigated using arrow keys (↑ ↓) and Enter. Clear visual indicators must be used for task status (Completed / Pending).
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Non-Negotiables
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Python version: 3.13+
+- Tooling: UV, Qwen Code, Spec-Kit Plus
+- Project structure must include:
+  /src
+  /specs/history
+  README.md
+  QWEN.md
+  Constitution file
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. All functionality must originate from written specifications. Amendments require documentation, approval, and migration plan when applicable. All PRs/reviews must verify compliance with these principles. The CLI To-Do Application must follow spec-driven development methodology throughout planning, implementation, and review.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last Amended**: 2025-12-30

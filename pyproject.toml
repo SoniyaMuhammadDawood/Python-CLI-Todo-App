@@ -1,0 +1,31 @@
+[project]
+name = "cli-todo-app"
+version = "0.1.0"
+description = "A CLI To-Do application"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "prompt_toolkit>=3.0.0"
+]
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+todo-app = "src.main:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["*/tests/*", "*/venv/*", "*/.venv/*"]
